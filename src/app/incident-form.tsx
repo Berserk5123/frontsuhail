@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -57,9 +57,16 @@ export function IncidentForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       description: "",
-      datetime: new Date(),
+      datetime: undefined,
     }
   });
+
+  useEffect(() => {
+    if (form.getValues('datetime') === undefined) {
+      form.setValue('datetime', new Date());
+    }
+  }, [form]);
+
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
@@ -195,7 +202,7 @@ export function IncidentForm() {
                         newDate.setHours(parseInt(hours), parseInt(minutes));
                         field.onChange(newDate);
                       }}
-                      value={format(field.value, 'HH:mm')}
+                      value={field.value ? format(field.value, 'HH:mm') : ''}
                       />
                   </div>
                 </PopoverContent>
