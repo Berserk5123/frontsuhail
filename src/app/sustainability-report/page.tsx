@@ -13,6 +13,7 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PopoverClose } from "@radix-ui/react-popover";
+import { useToast } from "@/hooks/use-toast";
 
 const stats = [
     { title: "Energy Used (kWh)", value: "1,250,300", icon: Zap },
@@ -31,6 +32,7 @@ const sdgs = [
 ];
 
 export default function SustainabilityReportPage() {
+    const { toast } = useToast();
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [singleDate, setSingleDate] = useState<Date | undefined>();
     const [mode, setMode] = useState<"range" | "single">("range");
@@ -48,6 +50,18 @@ export default function SustainabilityReportPage() {
         }
         return <span>Pick a date</span>;
     }
+
+    const handleShowReportClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+      const isDateSelected = (mode === 'range' && dateRange?.from) || (mode === 'single' && singleDate);
+      if (!isDateSelected) {
+        event.preventDefault();
+        toast({
+          variant: "destructive",
+          title: "Uh oh! No date selected.",
+          description: "Please select a date or date range.",
+        });
+      }
+    };
 
     return (
         <>
@@ -99,7 +113,7 @@ export default function SustainabilityReportPage() {
                                 </Tabs>
                                 <div className="p-2 border-t flex justify-end">
                                     <PopoverClose asChild>
-                                        <Button>Show Report</Button>
+                                        <Button onClick={handleShowReportClick}>Show Report</Button>
                                     </PopoverClose>
                                 </div>
                             </PopoverContent>
