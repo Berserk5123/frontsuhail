@@ -180,6 +180,9 @@ export function IncidentForm() {
                   {...field}
                 />
               </FormControl>
+              <FormDescription>
+                This field is optional.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
