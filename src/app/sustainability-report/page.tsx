@@ -1,8 +1,16 @@
+"use client"
+
+import { useState } from "react";
 import Header from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Building2, Cloud, Download, Droplets, Factory, Leaf, Recycle, Waves, Wind, Zap, AlertTriangle } from "lucide-react";
+import { Building2, Cloud, Download, Droplets, Factory, Leaf, Recycle, Waves, Wind, Zap, AlertTriangle, Calendar as CalendarIcon } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { DateRange } from "react-day-picker";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 const stats = [
     { title: "Energy Used (kWh)", value: "1,250,300", icon: Zap },
@@ -21,14 +29,55 @@ const sdgs = [
 ];
 
 export default function SustainabilityReportPage() {
+    const [date, setDate] = useState<DateRange | undefined>();
+
     return (
         <>
             <Header />
             <main className="flex-1">
                 <div className="container mx-auto px-4 py-8 md:py-12">
-                    <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight mb-8">
-                        Sustainability & ESG Report
-                    </h1>
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                        <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">
+                            Sustainability & ESG Report
+                        </h1>
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                <Button
+                                    id="date"
+                                    variant={"outline"}
+                                    className={cn(
+                                        "w-full sm:w-[300px] justify-start text-left font-normal",
+                                        !date && "text-muted-foreground"
+                                    )}
+                                >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {date?.from ? (
+                                        date.to ? (
+                                            <>
+                                                {format(date.from, "LLL dd, y")} -{" "}
+                                                {format(date.to, "LLL dd, y")}
+                                            </>
+                                        ) : (
+                                            format(date.from, "LLL dd, y")
+                                        )
+                                    ) : (
+                                        <span>Pick a date range</span>
+                                    )}
+                                </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="end">
+                                <Calendar
+                                    initialFocus
+                                    mode="range"
+                                    defaultMonth={date?.from}
+                                    selected={date}
+                                    onSelect={setDate}
+                                    numberOfMonths={2}
+                                />
+                            </PopoverContent>
+                        </Popover>
+                    </div>
+
 
                     <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                         {stats.map((stat, index) => (
