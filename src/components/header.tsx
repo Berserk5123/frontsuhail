@@ -10,6 +10,7 @@ import { useState } from "react";
 
 const navItems = [
   { name: "Incident Log", href: "/" },
+  { name: "Material Log", href: "/material-log" },
   { name: "Sustainability Report", href: "/sustainability-report" },
 ];
 
