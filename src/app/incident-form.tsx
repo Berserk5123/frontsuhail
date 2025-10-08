@@ -41,9 +41,7 @@ const formSchema = z.object({
   severity: z.string({
     required_error: "Please select a severity level.",
   }),
-  description: z.string().min(10, {
-    message: "Description must be at least 10 characters.",
-  }),
+  description: z.string().optional(),
   datetime: z.date({
     required_error: "A date and time is required.",
   }),
