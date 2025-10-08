@@ -100,6 +100,9 @@ export default function SustainabilityReportPage() {
                                             selected={dateRange}
                                             onSelect={setDateRange}
                                             numberOfMonths={2}
+                                            disabled={(date) =>
+                                              date > new Date() || date < new Date("1900-01-01")
+                                            }
                                         />
                                     </TabsContent>
                                     <TabsContent value="single">
@@ -108,6 +111,9 @@ export default function SustainabilityReportPage() {
                                             mode="single"
                                             selected={singleDate}
                                             onSelect={setSingleDate}
+                                            disabled={(date) =>
+                                                date > new Date() || date < new Date("1900-01-01")
+                                            }
                                         />
                                     </TabsContent>
                                 </Tabs>
