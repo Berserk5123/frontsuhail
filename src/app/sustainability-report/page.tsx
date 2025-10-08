@@ -12,6 +12,7 @@ import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PopoverClose } from "@radix-ui/react-popover";
 
 const stats = [
     { title: "Energy Used (kWh)", value: "1,250,300", icon: Zap },
@@ -96,6 +97,11 @@ export default function SustainabilityReportPage() {
                                         />
                                     </TabsContent>
                                 </Tabs>
+                                <div className="p-2 border-t flex justify-end">
+                                    <PopoverClose asChild>
+                                        <Button>Show Report</Button>
+                                    </PopoverClose>
+                                </div>
                             </PopoverContent>
                         </Popover>
                     </div>
