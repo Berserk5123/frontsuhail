@@ -106,10 +106,10 @@ export function IncidentForm() {
                     </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                    <SelectItem value="Air Pollution">Air Pollution</SelectItem>
-                    <SelectItem value="Noise Pollution">Noise Pollution</SelectItem>
+                    <SelectItem value="Electrical faults">Electrical faults</SelectItem>
                     <SelectItem value="Water Leakage">Water Leakage</SelectItem>
                     <SelectItem value="Worker Injury">Worker Injury</SelectItem>
+                    <SelectItem value="Others">Others</SelectItem>
                     </SelectContent>
                 </Select>
                 <FormMessage />
