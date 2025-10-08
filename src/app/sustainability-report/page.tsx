@@ -11,6 +11,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const stats = [
     { title: "Energy Used (kWh)", value: "1,250,300", icon: Zap },
@@ -29,7 +30,23 @@ const sdgs = [
 ];
 
 export default function SustainabilityReportPage() {
-    const [date, setDate] = useState<DateRange | undefined>();
+    const [dateRange, setDateRange] = useState<DateRange | undefined>();
+    const [singleDate, setSingleDate] = useState<Date | undefined>();
+    const [mode, setMode] = useState<"range" | "single">("range");
+
+
+    const displayDate = () => {
+        if (mode === 'range' && dateRange?.from) {
+            if (dateRange.to) {
+                return <>{format(dateRange.from, "LLL dd, y")} - {format(dateRange.to, "LLL dd, y")}</>
+            }
+            return format(dateRange.from, "LLL dd, y");
+        }
+        if (mode === 'single' && singleDate) {
+            return format(singleDate, "LLL dd, y");
+        }
+        return <span>Pick a date</span>;
+    }
 
     return (
         <>
@@ -47,33 +64,38 @@ export default function SustainabilityReportPage() {
                                     variant={"outline"}
                                     className={cn(
                                         "w-full sm:w-[300px] justify-start text-left font-normal",
-                                        !date && "text-muted-foreground"
+                                        !dateRange && !singleDate && "text-muted-foreground"
                                     )}
                                 >
                                     <CalendarIcon className="mr-2 h-4 w-4" />
-                                    {date?.from ? (
-                                        date.to ? (
-                                            <>
-                                                {format(date.from, "LLL dd, y")} -{" "}
-                                                {format(date.to, "LLL dd, y")}
-                                            </>
-                                        ) : (
-                                            format(date.from, "LLL dd, y")
-                                        )
-                                    ) : (
-                                        <span>Pick a date range</span>
-                                    )}
+                                    {displayDate()}
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0" align="end">
-                                <Calendar
-                                    initialFocus
-                                    mode="range"
-                                    defaultMonth={date?.from}
-                                    selected={date}
-                                    onSelect={setDate}
-                                    numberOfMonths={2}
-                                />
+                                <Tabs defaultValue="range" className="w-full" onValueChange={(value) => setMode(value as "range" | "single")}>
+                                    <TabsList className="grid w-full grid-cols-2">
+                                        <TabsTrigger value="range">Date Range</TabsTrigger>
+                                        <TabsTrigger value="single">Single Date</TabsTrigger>
+                                    </TabsList>
+                                    <TabsContent value="range">
+                                        <Calendar
+                                            initialFocus
+                                            mode="range"
+                                            defaultMonth={dateRange?.from}
+                                            selected={dateRange}
+                                            onSelect={setDateRange}
+                                            numberOfMonths={2}
+                                        />
+                                    </TabsContent>
+                                    <TabsContent value="single">
+                                         <Calendar
+                                            initialFocus
+                                            mode="single"
+                                            selected={singleDate}
+                                            onSelect={setSingleDate}
+                                        />
+                                    </TabsContent>
+                                </Tabs>
                             </PopoverContent>
                         </Popover>
                     </div>
