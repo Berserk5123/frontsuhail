@@ -37,6 +37,7 @@ const formSchema = z.object({
   incidentType: z.string({
     required_error: "Please select an incident type.",
   }),
+  otherIncidentType: z.string().optional(),
   severity: z.string({
     required_error: "Please select a severity level.",
   }),
@@ -47,6 +48,14 @@ const formSchema = z.object({
     required_error: "A date and time is required.",
   }),
   evidence: z.any().optional(),
+}).refine(data => {
+    if (data.incidentType === 'Others') {
+        return !!data.otherIncidentType && data.otherIncidentType.length > 0;
+    }
+    return true;
+}, {
+    message: "Please specify the incident type.",
+    path: ["otherIncidentType"],
 });
 
 export function IncidentForm() {
@@ -60,6 +69,8 @@ export function IncidentForm() {
       datetime: undefined,
     }
   });
+
+  const incidentType = form.watch("incidentType");
 
   useEffect(() => {
     if (form.getValues('datetime') === undefined) {
@@ -77,6 +88,8 @@ export function IncidentForm() {
       variant: "default",
     });
     form.reset();
+    form.setValue("incidentType", "");
+    form.setValue("severity", "");
     setIsSubmitted(false); // allow for new submissions
   }
 
@@ -99,7 +112,7 @@ export function IncidentForm() {
             render={({ field }) => (
                 <FormItem>
                 <FormLabel>Incident Type</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                     <SelectTrigger>
                         <SelectValue placeholder="Select an incident type" />
@@ -122,7 +135,7 @@ export function IncidentForm() {
             render={({ field }) => (
                 <FormItem>
                 <FormLabel>Severity Level</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                     <SelectTrigger>
                         <SelectValue placeholder="Select a severity level" />
@@ -139,6 +152,22 @@ export function IncidentForm() {
             )}
             />
         </div>
+        
+        {incidentType === 'Others' && (
+            <FormField
+                control={form.control}
+                name="otherIncidentType"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>Please specify incident type</FormLabel>
+                    <FormControl>
+                        <Input placeholder="e.g. Chemical spill" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+            />
+        )}
 
         <FormField
           control={form.control}
